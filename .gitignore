@@ -1,0 +1,13 @@
+target/
+allure-results/
+allure-report/
+.allure/
+.idea/
+*.iml
+*.iws
+*.ipr
+.settings/
+.classpath
+.project
+.DS_Store
+*.log
