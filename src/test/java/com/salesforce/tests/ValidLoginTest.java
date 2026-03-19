@@ -38,7 +38,7 @@ public class ValidLoginTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testValidLogin() {
         try {
-            loginPage.doLogin("valid.username@salesforce.com", "ValidPassword123!");
+            loginPage.doLogin("deeptivt@gmail.com", "Flash#123");
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
             boolean isLoggedIn = wait.until(ExpectedConditions.urlContains("home"));
             Assert.assertTrue(isLoggedIn, "User should be redirected to the home page upon successful login.");
