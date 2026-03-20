@@ -1,0 +1,237 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset='utf-8'>
+<style>
+    body { font-family: 'Times New Roman', serif; line-height: 1.5; }
+    h1 { color: #2E5496; border-bottom: 2px solid #2E5496; padding-bottom: 5px; }
+    h2 { color: #2E5496; border-bottom: 1px solid #D9D9D9; padding-bottom: 3px; margin-top: 20px; }
+    h3 { color: #4472C4; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+    th, td { border: 1px solid #BFBFBF; padding: 8px; text-align: left; }
+    th { background-color: #F2F2F2; color: #3B3838; }
+    hr { border: none; border-top: 1px solid #D9D9D9; margin: 20px 0; }
+    ul { margin-bottom: 10px; }
+    .footer { font-size: 10pt; color: #7F7F7F; text-align: center; margin-top: 50px; }
+</style>
+</head>
+<body>
+
+<h1>Test Plan – VWO Login Dashboard</h1>
+
+<hr/>
+
+<h2>1. Objective</h2>
+<p>This document describes the Test Plan for the VWO Login Dashboard based on the Product Requirements Document (PRD).</p>
+<ul>
+    <li>Ensure secure, intuitive, and efficient access to VWO's experimentation platform.</li>
+    <li>Minimize login friction to improve user adoption and retention.</li>
+    <li>Support enterprise security requirements and compliance standards (GDPR, SSO, 2FA).</li>
+    <li>Facilitate seamless onboarding and transition to the personalized VWO dashboard.</li>
+</ul>
+
+<h3>Tech Stack:</h3>
+<ul>
+    <li>React 18.2.0</li>
+    <li>jQuery 2.1.1</li>
+    <li>JavaScript</li>
+    <li>PostgreSQL</li>
+    <li>Apache / Nginx</li>
+</ul>
+
+<hr/>
+
+<h2>2. Scope</h2>
+<p>Testing will cover:</p>
+<ul>
+    <li><b>Authentication:</b> Standard Email/Password login, Multi-Factor Authentication (2FA), and Enterprise Single Sign-On (SSO).</li>
+    <li><b>Validation:</b> Real-time field validation, password strength indicators, and specialized mobile keyboard support.</li>
+    <li><b>User Experience:</b> Mobile responsiveness, high contrast mode, and screen reader compatibility.</li>
+    <li><b>Performance:</b> Ensuring page load speed is within 2 seconds.</li>
+    <li><b>Compliance:</b> Adherence to GDPR and enterprise security standards.</li>
+    <li><b>Roles:</b> QA, Developers, Test Lead.</li>
+    <li><b>Metrics:</b> Login success rate (Target 95%+), Page load time, Zero security incidents.</li>
+</ul>
+
+<hr/>
+
+<h2>3. Inclusions</h2>
+<ul>
+    <li>Login Process (Email & Password with secure validation)</li>
+    <li>Session Management (Secure tokens, timeouts, remember me)</li>
+    <li>Multi-Factor Authentication (2FA support)</li>
+    <li>Single Sign-On (SSO - SAML, OAuth)</li>
+    <li>Forgot Password & Recovery Flows</li>
+    <li>Responsive Design (Mobile-optimized, touch-friendly)</li>
+    <li>Accessibility Features (ARIA labels, Keyboard Navigation, High Contrast)</li>
+    <li>Theme Support (Light and Dark Mode)</li>
+</ul>
+
+<hr/>
+
+<h2>4. Test Environments</h2>
+
+<h3>Environments:</h3>
+<table>
+    <tr><th>Name</th><th>URL</th></tr>
+    <tr><td>QA</td><td>qa.vwo.com</td></tr>
+    <tr><td>Pre Prod</td><td>preprod.vwo.com</td></tr>
+    <tr><td>UAT</td><td>uat.vwo.com</td></tr>
+    <tr><td>Prod</td><td>app.vwo.com</td></tr>
+</table>
+
+<h3>Platforms:</h3>
+<ul>
+    <li>Windows 10/11 – Chrome, Firefox, Edge</li>
+    <li>macOS – Safari, Chrome</li>
+    <li>Android – Chrome (Mobile Keyboard testing)</li>
+    <li>iOS – Safari (Touch-friendly controls testing)</li>
+</ul>
+
+<hr/>
+
+<h2>5. Defect Reporting Procedure</h2>
+<ul>
+    <li>Identify defects (Functional, UX, Security, or Accessibility).</li>
+    <li>Log defects with detailed steps, screenshots, and logs.</li>
+    <li>Assign severity & priority based on business impact.</li>
+    <li>Track in JIRA.</li>
+    <li>Daily reporting to stakeholders during execution.</li>
+</ul>
+
+<h3>Defect Ownership:</h3>
+<ul>
+    <li>Frontend: Devesh</li>
+    <li>Backend: Sonal</li>
+    <li>DevOps: Prajeeth</li>
+</ul>
+
+<hr/>
+
+<h2>6. Test Strategy</h2>
+
+<h3>Test Design Techniques:</h3>
+<ul>
+    <li><b>Equivalence Partitioning:</b> Applied to email formats and password complexity.</li>
+    <li><b>Boundary Value Analysis:</b> Applied to password length and rate-limiting thresholds.</li>
+    <li><b>Decision Tables:</b> Used for authentication success/failure logic (MFA vs SSO).</li>
+    <li><b>State Transition:</b> Testing flow from Login form to Dashboard or MFA screens.</li>
+    <li><b>Use Case Testing:</b> Testing "Returning User" vs "New User Discovery" paths.</li>
+</ul>
+
+<h3>Additional Techniques:</h3>
+<ul>
+    <li><b>Exploratory Testing:</b> Focused on finding edge cases in session management.</li>
+    <li><b>Error Guessing:</b> Testing common user mistakes during credentials entry.</li>
+</ul>
+
+<hr/>
+
+<h3>Execution Flow:</h3>
+<ol>
+    <li><b>Smoke Testing:</b> Verify basic login connectivity.</li>
+    <li><b>Build Acceptance:</b> Reject build if primary authentication is broken.</li>
+    <li><b>Detailed Testing:</b> Execute scenarios for SSO, 2FA, and Accessibility.</li>
+    <li><b>Cross-Platform Execution:</b> Verify across all target devices.</li>
+    <li><b>Defect Tracking:</b> Log and monitor fixes in JIRA.</li>
+    <li><b>Final Sign-off:</b> Daily status reporting and metric evaluation.</li>
+</ol>
+
+<hr/>
+
+<h3>Testing Types:</h3>
+<ul>
+    <li>Smoke & Sanity Testing</li>
+    <li>Regression & Retesting</li>
+    <li>Functional, UI & Usability Testing</li>
+    <li><b>Security Testing:</b> Brute force protection, encryption, and GDPR compliance.</li>
+    <li><b>Performance Testing:</b> Asset optimization and page load speed (&lt;2s).</li>
+    <li><b>Accessibility Testing:</b> WCAG 2.1 AA compliance and universal design principles.</li>
+</ul>
+
+<hr/>
+
+<h3>Best Practices:</h3>
+<ul>
+    <li><b>Context-driven testing:</b> Adapting tests to VWO's brand consistency and visual appeal.</li>
+    <li><b>Shift-left testing:</b> Early review of authentication security specs.</li>
+    <li><b>Exploratory testing:</b> Unscripted testing of the Light/Dark mode transitions.</li>
+    <li><b>End-to-End testing:</b> Full flow from landing to the core platform post-login.</li>
+</ul>
+
+<hr/>
+
+<h2>7. Test Schedule</h2>
+<table>
+    <tr><th>Task</th><th>Description</th></tr>
+    <tr><td>Test Plan Creation</td><td>Finalizing test strategy based on PRD</td></tr>
+    <tr><td>Test Case Creation</td><td>Writing detailed scenarios for Login/MFA/SSO</td></tr>
+    <tr><td>Test Execution</td><td>Running tests across environments and platforms</td></tr>
+    <tr><td>Reporting</td><td>Metric analysis and summary reports</td></tr>
+</table>
+<p>Duration: <b>2 Sprints</b></p>
+
+<hr/>
+
+<h2>8. Test Deliverables</h2>
+<ul>
+    <li>Test Plan (this document)</li>
+    <li>Test Scenarios (Authentication, UX, Recovery)</li>
+    <li>Test Cases (Valid/Invalid combinations, SSO flows)</li>
+    <li>Defect Reports (JIRA exports)</li>
+    <li>Test Summary Reports (KPI assessment: Success rate, Performance)</li>
+</ul>
+
+<hr/>
+
+<h2>9. Entry and Exit Criteria</h2>
+
+<h3>Requirement Analysis</h3>
+<p><b>Entry Criteria:</b> VMO PRD and Design specs received.</p>
+<p><b>Exit Criteria:</b> Requirements understood and clarified with stakeholders.</p>
+
+<hr/>
+
+<h3>Test Execution</h3>
+<p><b>Entry Criteria:</b> Test cases approved and baseline established; Build deployed to QA Environment.</p>
+<p><b>Exit Criteria:</b> 100% of test cases executed; All high-priority defects resolved; Performance and Security criteria met.</p>
+
+<hr/>
+
+<h3>Test Closure</h3>
+<p><b>Entry Criteria:</b> Execution completed and reports generated.</p>
+<p><b>Exit Criteria:</b> Test Summary Report prepared and approved; Metrics show 95%+ Login Success Rate.</p>
+
+<hr/>
+
+<h2>10. Tools</h2>
+<ul>
+    <li><b>JIRA:</b> Bug Tracking and workflow management.</li>
+    <li><b>Mind Mapping Tool:</b> Scenario brainstorming.</li>
+    <li><b>Screenshot/Video Tool:</b> Bug documentation.</li>
+    <li><b>Lighthouse/WAVE:</b> Accessibility and Performance audits.</li>
+    <li><b>Postman:</b> API validation for authentication services.</li>
+    <li><b>BrowserStack:</b> Cross-browser and device testing.</li>
+</ul>
+
+<hr/>
+
+<h2>11. Risks and Mitigations</h2>
+<table>
+    <tr><th>Risk</th><th>Mitigation</th></tr>
+    <tr><td>Third-party SSO failures</td><td>Establish sandbox accounts with providers early.</td></tr>
+    <tr><td>Security vulnerabilities</td><td>Conduct early penetration tests and rate-limit audits.</td></tr>
+    <tr><td>Performance bottlenecks</td><td>Optimize assets and use CDN for global load testing.</td></tr>
+    <tr><td>Resource unavailability</td><td>Maintain clear documentation and cross-train team members.</td></tr>
+</table>
+
+<hr/>
+
+<h2>12. Approvals</h2>
+<p>The following documents require approval: Test Plan, Test Scenarios, Test Cases, Summary Reports. Testing proceeds only after final approvals from stakeholders.</p>
+
+<div class="footer">
+    VWO Login Dashboard Test Plan - Generated via Antigravity AI
+</div>
+
+</body>
+</html>
